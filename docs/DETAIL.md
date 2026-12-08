@@ -89,3 +89,11 @@ db.exec('PRAGMA busy_timeout = 4000;')
   没有 `scope` 时退回 `{}`，宿主半改用 `process.cwd()`。
 - 轮询 interval 取接口返回的 `refreshMs`，卸载时清掉；`busy` 标记避免请求叠罗汉。
 - 窄侧栏（< 430px）下讨论串行自动单列，标题省略号，摘要两行截断。
+
+## 可选的 CI
+
+`docs/ci.yml.example` 是一份能用的 GitHub Actions 工作流（跑 `npm run check`）。仓库里没有直接放
+`.github/workflows/`，因为用 `gh` 设备码登录拿到的 token 默认没有 `workflow` 权限，推送会报
+`refusing to allow an OAuth App to create or update workflow ... without workflow scope`。
+要启用 CI：在网页上新建 `.github/workflows/ci.yml` 粘贴过去，或重新 `gh auth login --scopes repo,workflow` 后再推。
+
