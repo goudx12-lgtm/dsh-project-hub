@@ -1,0 +1,20 @@
+# dsh-project-hub bundle patch.
+#
+# Installing this bundle appends the row below to the profile's plugin stack.
+# The host half (index.js) serves /project-hub/api; the browser half
+# (client.js, exports["./client"]) registers the right-sidebar tab through
+# ctx.betterSidebar. Both halves are inert when their services are missing.
+#
+# Optional configuration (uncomment and edit):
+#
+#   - insert:
+#       - id: project-hub
+#         name: 'dsh-project-hub'
+#         config:
+#           # Force one project root instead of following the session cwd.
+#           projectRoot: ''
+#           # Poll interval for the tab, milliseconds.
+#           refreshMs: 4000
+- insert:
+    - id: project-hub
+      name: 'dsh-project-hub'

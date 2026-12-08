@@ -1,0 +1,56 @@
+{
+  "name": "dsh-project-hub",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Project Hub for DeepSeek Harness: a right-sidebar tab that reads the .project-hub/state.db written by Antigravity Project Hub — threads, memory, dashboards and activity, without leaving DSH.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "lib",
+    "docs",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check client.js && node --test",
+    "demo": "node scripts/make-demo.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "project-hub",
+    "coordinator",
+    "sidebar"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0",
+    "node": ">=22"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "dsh-better-sidebar"
+      ]
+    }
+  }
+}
